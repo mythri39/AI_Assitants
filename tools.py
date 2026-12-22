@@ -1,4 +1,7 @@
+import json
 from datetime import datetime
+from Utilities.utilities import log
+from calculator import add,subract,multiply,divide,squareroot,factorial,power,gcd
 import requests
 def get_current_time():
     #""Returns the current date and time as a string.""
@@ -35,11 +38,13 @@ TOOLS = [
                            "type" : "string",
                            "description" : "The name of the city to get the weather for.",
                         }
+
                     },
+                    "required" : ["city"]
                 },
             },
-        },
-        {
+  },
+{
                 "type" : "function",
                 "function" :{
                    "name": "get_user_city",
@@ -47,6 +52,21 @@ TOOLS = [
                    "parameters": { "type":"object","properties":{}},
                   },
         },
+        {
+           "type": "function",
+           "function": {
+              "name": "add",
+              "description": "Add two numbers",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                   "a": {"type": "number"},
+                   "b": {"type": "number"}
+                },
+            "required": ["a", "b"]
+            }
+         }
+      },
     
 
 ]
@@ -54,4 +74,26 @@ FUNCTION_NAME_TO_FUNCTION_MAP={
     "get_current_time" : get_current_time,
     "get_city_weather" : get_city_weather,
     "get_user_city" : get_user_city,
+    "add" : add,
+    "subract" : subract,
+    "multiply" : multiply,
+    "divide" : divide,
+    "power": power,
+    "squareroot": squareroot,
+    "factorial": factorial,
+    "gcd": gcd,
+
 }
+
+def run_tool(tool_call):
+    func_name = tool_call.function.name
+    func_args = {}
+    try:
+        func_args = json.loads(tool_call.function.arguments or "{}")
+        log(f"{func_name}({func_args})")
+        fn = FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
+        result = fn(**func_args)
+    except Exception as e:
+        result = f"Error while running {func_name}: {e}"
+    log(f"{result}")
+    return result
