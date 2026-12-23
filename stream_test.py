@@ -2,7 +2,7 @@
 import os
 from openai import OpenAI
 from dotenv import load_dotenv
-from tools import tools
+from stream_test_tools import TOOLS
 load_dotenv()
 client = OpenAI(
     base_url = os.getenv("BASE_URL"),
@@ -24,11 +24,10 @@ for chunk in stream:
     if(not chunk.choices):
         continue
     piece = chunk.choices[0].delta.content
-    delta = chunk.choices[0].delta
-    if(delta.tool_calls):
-        print(delta.tool_calls,end="",flush=True)
+    
     if(piece):
-       print(piece,end="",flush=True)
+       print(piece,end="",flush=True) #end makes our sentence to be in one line f
        full_response += piece
-
-   
+print("\nFull response:")
+print(full_response)
+ 
