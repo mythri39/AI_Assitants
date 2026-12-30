@@ -18,7 +18,7 @@ client = OpenAI(
     api_key = os.getenv("API_KEY")
 )
 messages = []
-MAX_STEPS = 5
+MAX_STEPS = 6
 messages.append(
     {
        "role":"system",
@@ -27,6 +27,9 @@ messages.append(
     - Write and debug Python code.
     - Answer general knowledge questions.
     - Perform mathematical calculations.
+    -For any questions about Zorvex policies ,benefits,medical cover,HR,hiring,tech processes,incident reports or travel expenes must call search_knowledge_base
+    -After the answer , cite the source like (leave_policy.txt #5)
+    - If the returned text does not contain the answer say exactly : i could find the answer about zorvex Technologies in th egiven knowledge base
     - Use available tools when necessary. what ever the  respond always in 100 words"""
     }
 )
@@ -108,6 +111,8 @@ while True:
 
         # No tool calls: model has given its final answer
         if not tool_calls:
+            print("Assistant:", full_response)
+
             messages.append({
                 "role": "assistant",
                 "content": full_response
@@ -147,4 +152,4 @@ while True:
         })
 
         print("Assistant:", fallback)
-        continue
+        

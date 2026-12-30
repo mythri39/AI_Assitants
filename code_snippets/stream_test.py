@@ -2,7 +2,7 @@
 import os
 from openai import OpenAI
 from dotenv import load_dotenv
-from stream_test_tools import TOOLS
+from code_snippets.stream_test_tools import TOOLS
 load_dotenv()
 client = OpenAI(
     base_url = os.getenv("BASE_URL"),
